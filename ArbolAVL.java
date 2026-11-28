@@ -1,21 +1,39 @@
 import java.util.LinkedList;
 import java.util.Queue;
 
+/**
+ * Implementación de árbol AVL para realizar operaciones de inserción, 
+ * eliminación, búsqueda y balanceo automático aplicando
+ * rotaciones
+ */
 public class ArbolAVL 
 {
     public NodoArbolAVL raiz;
 
+    /**
+     * Creación de un árbol AVL vacío. 
+     */
     public ArbolAVL()
     {
         this.raiz=null;
     }
 
-    //BUSCAR
+    /**
+     * Busca un valor en el árbol
+     * @param valor Valor a localizar
+     * @return Nodo que continee el valor buscado o null si el valor no existe.
+     */
     public NodoArbolAVL buscar(int valor) 
     {
         return buscarRec(raiz, valor);
     }
 
+    /**
+     * Realiza una búsqueda recursiva para encontrar un elemento en el árbol.
+     * @param nodo Nodo en que se realiza la búsqueda
+     * @param valor Valor a localizar
+     * @return Nodo que contiene el valor
+     */
     private NodoArbolAVL buscarRec(NodoArbolAVL nodo, int valor) 
     {
         if (nodo == null || nodo.valor == valor) {
@@ -29,8 +47,10 @@ public class ArbolAVL
         }
     }
 
-    //IMPRIMIR ARBOL
-
+    /**
+     * Muestra la estructura del árbol mediante 
+     * un recorrido por niveles.
+     */
     public void imprimirArbol() 
     {
         if (this.raiz == null) 
@@ -73,13 +93,23 @@ public class ArbolAVL
         }
     }
 
-    //INSERTAR
-
+    
+    /**
+     * Inserta un nuevo valor en el árbol
+     * @param valor Valor que será insertado
+     */
     public void insertar(int valor) 
     {
         raiz = insertarRec(raiz, valor);
     }
 
+    /**
+     * Inserta de forma recursiva un nuevo valor y
+     * realiza el balanceo correspondiente.
+     * @param nodo Nodo actual del árbol
+     * @param valor Valor a insertar
+     * @return Subárbol actualizado y balanceado
+     */
     private NodoArbolAVL insertarRec(NodoArbolAVL nodo, int valor) 
     {
         if (nodo == null) 
@@ -99,13 +129,22 @@ public class ArbolAVL
         return balanceo(nodo);
     }
 
-    //ELIMINAR
-
+    /**
+     * Elimina un valor del árbol
+     * @param valor Valor que se desea eliminar
+     */
     public void eliminar(int valor) 
     {
         raiz = eliminarRec(raiz, valor);
     }
 
+    /**
+     * Realiza una eliminación de un valor mediante recursividad
+     * y realiza el balanceo del árbol
+     * @param nodo Nodo actual del árbol
+     * @param valor Valor que se desea eliminar
+     * @return Subárbol actualizado y balanceado
+     */
     private NodoArbolAVL eliminarRec (NodoArbolAVL nodo, int valor) 
     {
         if (nodo == null) 
@@ -137,6 +176,11 @@ public class ArbolAVL
         return balanceo(nodo);
     }
 
+    /**
+     * Obtiene el valor mínimo contenido en el subárbol
+     * @param nodo Nodo raíz del subárbol
+     * @return El valor más pequeño contenido en ese subárbol
+     */
     private int valorMinimo(NodoArbolAVL nodo) 
     {
         while (nodo.hizq != null) 
@@ -146,8 +190,11 @@ public class ArbolAVL
         return nodo.valor;
     }
 
-    //METODOS ROTACION
-
+    /**
+     * Se realiza una rotación hacia la izquierda
+     * @param padre Nodo sobre el que se hace la rotación
+     * @return Nueva raíz del subárbol balanceado
+     */
     public NodoArbolAVL RotSI(NodoArbolAVL padre)
     {
         NodoArbolAVL newraiz = padre.hder;
@@ -162,6 +209,11 @@ public class ArbolAVL
         return newraiz;
     }
 
+    /**
+     * Se realiza una rotación hacia la derecha
+     * @param padre Nodo sobre el que se hace la rotación
+     * @return Nueva raíz del subárbol balanceado
+     */
     public NodoArbolAVL RotSD(NodoArbolAVL padre)
     {
         NodoArbolAVL newraiz = padre.hizq;
@@ -176,6 +228,12 @@ public class ArbolAVL
         return newraiz;
     }
 
+    /**
+     * Verifica el balanceo de un nodo y aplica las rotaciones
+     * necesarias para mantener las propiedades de un árbol AVL
+     * @param nodo Nodo que se está balanceando
+     * @return Subárbol balanceado
+     */
     public NodoArbolAVL balanceo(NodoArbolAVL nodo)
     {
         nuevosdatos(nodo);
@@ -202,8 +260,11 @@ public class ArbolAVL
     }
 
 
-    //Para OBTENER su altura y refrescar balanceo
-
+    /**
+     * Obtiene la altura de un nodo 
+     * @param nodo Nodo del que se desea conocer la altura
+     * @return Altura del nodo
+     */
     private int getAltura(NodoArbolAVL nodo)
     {
         if(nodo == null)
@@ -214,6 +275,11 @@ public class ArbolAVL
     }
 
 
+    /**
+     * Actualiza la altura y el balanceo de un nodo 
+     * a partir de las alturas de sus nodos hijos.
+     * @param nodo Nodo cuyos datos serán actualizados
+     */
     public void nuevosdatos(NodoArbolAVL nodo)
     {
         if(nodo!=null)

@@ -1,7 +1,16 @@
 import java.util.Scanner;
 
+/**
+ * Clase principal del programa
+ */
 public class Principal {
     static Scanner entrada = new Scanner(System.in);
+
+    /**
+     * Muestra el menú principal y permite seleccionar 
+     * el tipo de árbol con el que se desea trabajar.
+     * @param args
+     */
     public static void main(String[] args) {
         int opcion;
         int valor;
@@ -40,7 +49,11 @@ public class Principal {
         } while (opcion != 0);
     }
 
-
+    /**
+     * Muestra el menú de operaciones para un árbol AVL.
+     * <br>
+     * Permite insertar, buscar, eliminar y visualizar el árbol.
+     */
     public static void arbolAVL() {
         int opcion;
         int valor;
@@ -64,6 +77,7 @@ public class Principal {
                     }
                     System.out.println("Inserte el valor a agregar:");
                     valor = entrada.nextInt();
+                    entrada.nextLine();
                     arbol.insertar(valor);
                     break;
 
@@ -76,6 +90,7 @@ public class Principal {
                     {
                         System.out.println("Inserte el valor a buscar:");
                         valor = entrada.nextInt();
+                        entrada.nextLine();
                         NodoArbolAVL encontrado = arbol.buscar(valor);
                         if (encontrado != null) 
                         {
@@ -97,6 +112,7 @@ public class Principal {
                     {
                         System.out.println("Inserte el valor a eliminar:");
                         valor = entrada.nextInt();
+                        entrada.nextLine();
                         arbol.eliminar(valor);
                     }
                     break;
@@ -125,6 +141,12 @@ public class Principal {
         } while (opcion != 0);
     }
 
+    /**
+     * Muestra el menú de operaciones del árbol Red-Black.
+     * <br>
+     * Permite insertar y eliminar claves, además de visualizar
+     * el árbol.
+     */
     public static void arbolRB(){
         int opcion;
         int valor;
@@ -146,6 +168,7 @@ public class Principal {
                     }
                     System.out.println("Inserte el valor a agregar");
                     valor = entrada.nextInt();
+                    entrada.nextLine();
                     arbol.insertar(valor);
                     break;
 
@@ -157,6 +180,7 @@ public class Principal {
                     }
                     System.out.println("Inserte el valor a eliminar");
                     valor = entrada.nextInt();
+                    entrada.nextLine();
                     arbol.eliminar(valor);
                     break;
 
@@ -181,6 +205,12 @@ public class Principal {
         } while (opcion != 0);
     }
 
+    /**
+     * Muestra el menú de operaciones para el árbol artimético.
+     * <br>
+     * Permite ingresar una expresión aritmético, construir el árbol
+     * y obtener el resultado. 
+     */
     public static void arbolArit(){
         int opcion;
         int valor;

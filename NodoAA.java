@@ -1,8 +1,21 @@
+/**
+ * Creación de nodo de árbol arimético.
+ * NodoAA
+ */
 public class NodoAA {
     private String elemento;
     private NodoAA hIzquierdo;
     private NodoAA hDerecho;
 
+    /**
+     * Se crean los nodos del árbol artimético.
+     * 
+     * @param elemento Valor que almacenará el nodo, siendo un operando o un operador. 
+     * <br>
+     * <b>hIzquierdo</b> Hijo izquierdo del nodo actual
+     * <br>
+     * <b>hDerecho</b> Hijo derecho del nodo actual
+     */
     public NodoAA(String elemento) {
         this.elemento = elemento;
         this.hIzquierdo = null;

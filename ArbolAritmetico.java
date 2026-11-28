@@ -4,14 +4,26 @@ import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Stack;
 
+/**
+ * Implementación de árbol artimético para representar y 
+ * evaluar expresiones aritméticas. 
+ */
 public class ArbolAritmetico {
 
     private NodoAA raiz;
 
+    /**
+     * Inicializa un árbol aritmético. 
+     */
     public ArbolAritmetico() {
         this.raiz = null;
     }
 
+    /**
+     * Se determinan las prioridades de los operadores.
+     * @param simbolo Operardor a evaluar
+     * @return Valor numérico asociado a la prioridad del operador.
+     */
     private static int prioridad(char simbolo) {
         switch (simbolo) {
             case '^':
@@ -27,6 +39,12 @@ public class ArbolAritmetico {
         }
     }
 
+
+    /**
+     * Convierte una notación infija artimética en su equivalente en notación postfija.
+     * @param expresion Expresión artimética a evaluar.
+     * @return Expresión convertida en notación postfija.
+     */
     private StringBuilder infijaAPostfija(String expresion) {
         Stack<Character> pila = new Stack<>();
         StringBuilder salida = new StringBuilder();
@@ -67,6 +85,10 @@ public class ArbolAritmetico {
         return salida;
     }
 
+    /**
+     * Construcción del árbol artimético a partir de la notación posftija.
+     * @param expresion Expresión en notación postfija.
+     */
     public void insercion(String expresion) {
         Stack<NodoAA> pila = new Stack<>();
         String operacion = infijaAPostfija(expresion).toString();
@@ -106,6 +128,11 @@ public class ArbolAritmetico {
         raiz = pila.pop();
     }
 
+    /**
+     * Realiza un recorrido postorden al árbol y genera su representación. 
+     * @param nodo Nodo auxiliar para realizar el recorrido.
+     * @return Expresión postfija obtenida del recorrido.
+     */
     private String postOrden(NodoAA nodo) {
         if (nodo == null) {
             return "";
@@ -115,6 +142,10 @@ public class ArbolAritmetico {
         return izquierdo + derecho + nodo.getElemento() + " ";
     }
 
+    /**
+     * Evalúa la expresión artimética para calcular su resultado final. 
+     * @return Resultado de la expresión.
+     */
     public String resolucion() {
         DecimalFormat formato = new DecimalFormat("#0.00");
         Stack<Double> pila = new Stack<>();
@@ -161,6 +192,10 @@ public class ArbolAritmetico {
         return resultado;
     }
 
+    /**
+     * Muestra la estructura del árbol artimético 
+     * realizando un recorrido por niveles.
+     */
     public void impresionArbol() {
         if (raiz == null) {
             System.out.println("El árbol está vacío");

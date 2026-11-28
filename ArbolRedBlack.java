@@ -1,11 +1,19 @@
 import java.util.LinkedList;
 import java.util.Queue;
 
+/**
+ * Implementación de árbol Red-Black para realizar operaciones
+ * de inserción, eliminación, búsqueda y recorridos, mateniendo 
+ * las propiedades de balanceo con los recolores y rotaciones.
+ */
 public class ArbolRedBlack {
 
     public NodoRB raiz;
     public final NodoRB nil; //usado para las hojas
 
+    /**
+     * Creación de un árbol Red-Black vacío. 
+     */
     public ArbolRedBlack() {
         nil = new NodoRB(0);
         nil.rojo = false;
@@ -15,7 +23,11 @@ public class ArbolRedBlack {
         this.raiz = nil;
     }
 
-    //Nodos auxiliares
+    /**
+     * Obtiene el abuelo de un nodo
+     * @param nodo
+     * @return
+     */
     public NodoRB abuelo(NodoRB nodo) {
         if ((nodo != nil) && (nodo.padre != nil)) {
 		    return nodo.padre.padre;
@@ -23,6 +35,12 @@ public class ArbolRedBlack {
 		    return nil;
         }
     }
+
+    /**
+     * 
+     * @param nodo
+     * @return
+     */
     public NodoRB tio(NodoRB nodo) {
         NodoRB a = abuelo(nodo);
         if (nodo.padre == a.hIzquierdo) {
@@ -31,6 +49,12 @@ public class ArbolRedBlack {
 		    return a.hIzquierdo;
         }
     }
+
+    /**
+     * 
+     * @param nodo
+     * @return
+     */
     public NodoRB hermano(NodoRB nodo) {
         if (nodo == nodo.padre.hIzquierdo) {
             return nodo.padre.hDerecho;
@@ -39,7 +63,9 @@ public class ArbolRedBlack {
         }
     }
 
-    //Inserciones
+    /**
+     * 
+     */
     public void insertar(int valor) {
         NodoRB nuevo = new NodoRB(valor);
         nuevo.hIzquierdo = nil;
@@ -72,6 +98,10 @@ public class ArbolRedBlack {
         insercionCaso1(nuevo);
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void insercionCaso1(NodoRB nodo) {
         if (nodo.padre == nil) {
             nodo.rojo = false;
@@ -80,6 +110,10 @@ public class ArbolRedBlack {
         }
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void insercionCaso2(NodoRB nodo) {
         if (!nodo.padre.rojo) {
             return;
@@ -88,6 +122,10 @@ public class ArbolRedBlack {
         }
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void insercionCaso3(NodoRB nodo) {
         NodoRB tio = tio(nodo);
         if (tio.rojo) {
@@ -101,6 +139,10 @@ public class ArbolRedBlack {
         }
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void insercionCaso4(NodoRB nodo) {
         NodoRB abuelo = abuelo(nodo);
 
@@ -114,6 +156,10 @@ public class ArbolRedBlack {
 	    insercionCaso5(nodo);
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void insercionCaso5(NodoRB nodo) {
         NodoRB abuelo = abuelo(nodo);
         nodo.padre.rojo = false;
@@ -125,8 +171,10 @@ public class ArbolRedBlack {
 	    }   
     }
 
-
-    //Rotaciones
+    /**
+     * 
+     * @param nodo
+     */
     public void rotarIzquierda(NodoRB nodo) {
         NodoRB aux = nodo.hDerecho;
         nodo.hDerecho = aux.hIzquierdo;
@@ -146,6 +194,10 @@ public class ArbolRedBlack {
         nodo.padre = aux;
     }
     
+    /**
+     * 
+     * @param nodo
+     */
     public void rotarDerecha(NodoRB nodo) {
         NodoRB aux = nodo.hIzquierdo;
         nodo.hIzquierdo = aux.hDerecho;
@@ -165,7 +217,11 @@ public class ArbolRedBlack {
         nodo.padre = aux;
     }
 
-    //Busquedas (quedo igual)
+    /**
+     * 
+     * @param valor
+     * @return
+     */
     public NodoRB buscar(int valor) {
         return buscarRec(raiz, valor);
     }
@@ -182,8 +238,11 @@ public class ArbolRedBlack {
         }
     }
 
-    //Eliminacion
-
+    
+    /**
+     * 
+     * @param valor
+     */
     public void eliminar(int valor) { 
         NodoRB nodo = buscar(valor);
         if (nodo == nil) {
@@ -227,12 +286,20 @@ public class ArbolRedBlack {
         nil.padre = nil;
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void eliminarCaso1(NodoRB nodo) {
         if (nodo.padre != nil) {
             eliminarCaso2(nodo);
         }
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void eliminarCaso2(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
         if (hermano.rojo) {
@@ -247,6 +314,10 @@ public class ArbolRedBlack {
         eliminarCaso3(nodo);
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void eliminarCaso3(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
         if (!nodo.padre.rojo && !hermano.rojo && !hermano.hIzquierdo.rojo && !hermano.hDerecho.rojo) {
@@ -257,6 +328,10 @@ public class ArbolRedBlack {
         }
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void eliminarCaso4(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
         if (nodo.padre.rojo && !hermano.rojo && !hermano.hIzquierdo.rojo && !hermano.hDerecho.rojo) {
@@ -267,6 +342,10 @@ public class ArbolRedBlack {
         }
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void eliminarCaso5(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
         if (nodo == nodo.padre.hIzquierdo && !hermano.rojo && hermano.hIzquierdo.rojo && !hermano.hDerecho.rojo) {
@@ -281,6 +360,10 @@ public class ArbolRedBlack {
         eliminarCaso6(nodo);
     }
 
+    /**
+     * 
+     * @param nodo
+     */
     public void eliminarCaso6(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
         hermano.rojo = nodo.padre.rojo;
@@ -294,7 +377,10 @@ public class ArbolRedBlack {
         }
     }
 
-
+    /**
+     * 
+     * @param nodo
+     */
     public void inorden(NodoRB nodo) {
         if (nodo == nil) {
             return;
@@ -304,8 +390,10 @@ public class ArbolRedBlack {
         inorden(nodo.hDerecho);
     }
 
-
-
+    /**
+     * 
+     * @param nodo
+     */
     public void preorden(NodoRB nodo) {
         if (nodo == nil) {
             return;
@@ -315,7 +403,10 @@ public class ArbolRedBlack {
         preorden(nodo.hDerecho);
     }
 
-
+    /**
+     * 
+     * @param nodo
+     */
     public void posorden(NodoRB nodo) {
         if (nodo == nil) {
             return;
@@ -325,6 +416,10 @@ public class ArbolRedBlack {
         System.out.print(nodo.valor + " ");
     }
 
+    /**
+     * Muestra la estructura del árbol mediante 
+     * un recorrido por niveles
+     */
     public void imprimirArbol() {
         if (raiz == nil) {
             System.out.println("El arbol esta vacio.");
