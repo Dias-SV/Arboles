@@ -5,7 +5,7 @@ public class Principal {
     public static void main(String[] args) {
         int opcion;
         int valor;
-
+        System.out.println("BIENVENIDO AL SISTEMA DE ÁRBOLES!!");
         do {
             System.out.println("\nElige el tipo de árbol");
             System.out.println("1. Árbol AVL");
@@ -64,6 +64,7 @@ public class Principal {
                     }
                     System.out.println("Inserte el valor a agregar:");
                     valor = entrada.nextInt();
+                    entrada.nextLine();
                     arbol.insertar(valor);
                     break;
 
@@ -76,6 +77,7 @@ public class Principal {
                     {
                         System.out.println("Inserte el valor a buscar:");
                         valor = entrada.nextInt();
+                        entrada.nextLine();
                         NodoArbolAVL encontrado = arbol.buscar(valor);
                         if (encontrado != null) 
                         {
@@ -97,6 +99,7 @@ public class Principal {
                     {
                         System.out.println("Inserte el valor a eliminar:");
                         valor = entrada.nextInt();
+                        entrada.nextLine();
                         arbol.eliminar(valor);
                     }
                     break;
@@ -146,6 +149,7 @@ public class Principal {
                     }
                     System.out.println("Inserte el valor a agregar");
                     valor = entrada.nextInt();
+                    entrada.nextLine();
                     arbol.insertar(valor);
                     break;
 
@@ -157,6 +161,7 @@ public class Principal {
                     }
                     System.out.println("Inserte el valor a eliminar");
                     valor = entrada.nextInt();
+                    entrada.nextLine();
                     arbol.eliminar(valor);
                     break;
 
