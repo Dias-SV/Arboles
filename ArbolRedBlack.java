@@ -25,8 +25,8 @@ public class ArbolRedBlack {
 
     /**
      * Obtiene el abuelo de un nodo
-     * @param nodo
-     * @return
+     * @param nodo Nodo del que se obtiene el abuelo
+     * @return Nodo abuelo o nodo centinela en caso de no existir
      */
     public NodoRB abuelo(NodoRB nodo) {
         if ((nodo != nil) && (nodo.padre != nil)) {
@@ -37,9 +37,9 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
-     * @return
+     * Obtiene el tío de un nodo
+     * @param nodo Nodo del que se obtiene el tío
+     * @return Nodo tío correspondiente
      */
     public NodoRB tio(NodoRB nodo) {
         NodoRB a = abuelo(nodo);
@@ -51,9 +51,9 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
-     * @return
+     * Obtiene el hermano de un nodo
+     * @param nodo Nodo del que se obtiene el hermano
+     * @return Nodo hermano correspondiente
      */
     public NodoRB hermano(NodoRB nodo) {
         if (nodo == nodo.padre.hIzquierdo) {
@@ -64,7 +64,9 @@ public class ArbolRedBlack {
     }
 
     /**
+     * Inserva un nuevo valor en el árbol Red-Black
      * 
+     * @param valor Valor que se desea insertar
      */
     public void insertar(int valor) {
         NodoRB nuevo = new NodoRB(valor);
@@ -99,8 +101,9 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Aplica el primer caso de corrección posteior
+     * a una inserción
+     * @param nodo Nodo insertado
      */
     public void insercionCaso1(NodoRB nodo) {
         if (nodo.padre == nil) {
@@ -111,8 +114,9 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Verifica si el nodo insertado requiere ajustes adicionales
+     * después de la inserción
+     * @param nodo Nodo insertado
      */
     public void insercionCaso2(NodoRB nodo) {
         if (!nodo.padre.rojo) {
@@ -123,8 +127,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Aplica reoloreos cuando el nodo es rojo
+     * @param nodo Nodo insertado
      */
     public void insercionCaso3(NodoRB nodo) {
         NodoRB tio = tio(nodo);
@@ -140,8 +144,9 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Realiza las rotaciones necesarias para 
+     * preparar el balanceo del árbol
+     * @param nodo Nodo insertado
      */
     public void insercionCaso4(NodoRB nodo) {
         NodoRB abuelo = abuelo(nodo);
@@ -157,8 +162,9 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Ejecuta la rotación y recoloreo final necesarios para 
+     * mantener las propiedades de Red-Black
+     * @param nodo Nodo insertado
      */
     public void insercionCaso5(NodoRB nodo) {
         NodoRB abuelo = abuelo(nodo);
@@ -172,9 +178,10 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
-     */
+     * Realiza una rotación simple hacia la izquierda
+     * sobre el subárbol indicado
+     * @param nodo Raíz del subárbol
+     */ 
     public void rotarIzquierda(NodoRB nodo) {
         NodoRB aux = nodo.hDerecho;
         nodo.hDerecho = aux.hIzquierdo;
@@ -195,8 +202,9 @@ public class ArbolRedBlack {
     }
     
     /**
-     * 
-     * @param nodo
+     * Realiza una rotación simple hacia la derecha
+     * sobre el subárbol indicado
+     * @param nodo Raíz del subárbol
      */
     public void rotarDerecha(NodoRB nodo) {
         NodoRB aux = nodo.hIzquierdo;
@@ -218,14 +226,21 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param valor
-     * @return
+     * Busca un valor dentro del árbol
+     * @param valor Valor que se deaea localizar
+     * @return Nodo que contiene el valor buscado o el 
+     * nodo centinela si no existe
      */
     public NodoRB buscar(int valor) {
         return buscarRec(raiz, valor);
     }
 
+    /**
+     * Realiza la búsqueda recursiva de un valor 
+     * @param nodo Nodo actual del recorrido
+     * @param valor Valor que se deesea buscar
+     * @return Nodo encontrado 
+     */
     private NodoRB buscarRec(NodoRB nodo, int valor) {
         if (nodo == nil || nodo.valor == valor) {
             return nodo;
@@ -240,8 +255,9 @@ public class ArbolRedBlack {
 
     
     /**
-     * 
-     * @param valor
+     * Realiza la eliminación de un valor y hace los ajustes
+     * para conservar el balance
+     * @param valor Valor que se desea eliminar
      */
     public void eliminar(int valor) { 
         NodoRB nodo = buscar(valor);
@@ -292,8 +308,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Primer caso de correción después de una eliminación
+     * @param nodo Nodo sobre el que se hace el ajuste
      */
     public void eliminarCaso1(NodoRB nodo) {
         if (nodo.padre != nil) {
@@ -302,8 +318,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Segundo caso de corrección después de una eliminación
+     * @param nodo Nodo sobre el que se hace el ajuste
      */
     public void eliminarCaso2(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
@@ -323,8 +339,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     Tercer caso de corrección después de una eliminación
+     * @param nodo Nodo sobre el que se hace el ajuste
      */
     public void eliminarCaso3(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
@@ -340,8 +356,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     Cuarto caso de corrección después de una eliminación
+     * @param nodo Nodo sobre el que se hace el ajuste
      */
     public void eliminarCaso4(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
@@ -357,8 +373,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     Quinto caso de corrección después de una eliminación
+     * @param nodo Nodo sobre el que se hace el ajuste
      */
     public void eliminarCaso5(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
@@ -378,8 +394,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     Sexto caso de corrección después de una eliminación
+     * @param nodo Nodo sobre el que se hace el ajuste
      */
     public void eliminarCaso6(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
@@ -398,8 +414,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Realiza un recorrido inorden del árbol
+     * @param nodo Nodo donde inicia el recorrido
      */
     public void inorden(NodoRB nodo) {
         if (nodo == nil) {
@@ -411,8 +427,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Realiza un recorrido preorden del árbol
+     * @param nodo Nodo donde inicia el recorrido
      */
     public void preorden(NodoRB nodo) {
         if (nodo == nil) {
@@ -424,8 +440,8 @@ public class ArbolRedBlack {
     }
 
     /**
-     * 
-     * @param nodo
+     * Realiza un recorrido postorden del árbol
+     * @param nodo Nodo donde inicia el recorrido
      */
     public void posorden(NodoRB nodo) {
         if (nodo == nil) {
