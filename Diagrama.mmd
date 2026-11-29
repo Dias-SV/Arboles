@@ -1,0 +1,120 @@
+classDiagram
+
+    class NodoAA {
+        -String elemento
+        -NodoAA hIzquierdo
+        -NodoAA hDerecho
+        +NodoAA(String elemento) 
+        +getHIzquierdo() NodoAA 
+        +setHIzquierdo(NodoAA hIzquierdo) void 
+        +getHDerecho() NodoAA
+        +setHDerecho(NodoAA hDerecho) void 
+        +getElemento() String
+        +setElemento(String elemento) void
+    }
+
+    class ArbolAritmetico {
+        -NodoAA raiz
+        +ArbolAritmetico()
+        -prioridad(char simbolo) int$
+        -infijaAPostfija(String expresion) StringBuilder
+        +insercion(String expresion) void
+        -postOrden(NodoAA nodo) String
+        +resolucion() String
+        +impresionArbol() void
+    }
+
+    class NodoArbolAVL {
+        ~int valor
+        ~int altura
+        ~int balanceo
+        ~NodoArbolAVL hizq
+        ~NodoArbolAVL hder
+        +NodoArbilAVL(int valor)
+    }
+
+    class ArbolAVL {
+        +NodoArbolAVL raiz
+        +ArbolAVL()
+        +buscar(int valor) NodoArbolAVL
+        -buscarRec(NodoArbolAVL nodo, int valor) NodoArbolAVL
+        +imprimirArbol() void 
+        +insertar(int valor) void 
+        -insertarRec(NodoArbolAVL nodo, int valor) NodoArbolAVL
+        +eliminar(int valor) void 
+        -eliminarRec (NodoArbolAVL nodo, int valor) NodoArbolAVL
+        -valorMinimo(NodoArbolAVL nodo) int
+        +RotSI(NodoArbolAVL padre) NodoArbolAVL
+        +RotSD(NodoArbolAVL padre) NodoArbolAVL
+        +balanceo(NodoArbolAVL nodo) NodoArbolAVL
+        -getAltura(NodoArbolAVL nodo) int
+        +nuevosdatos(NodoArbolAVL nodo) void
+    }
+
+    class NodoRB {
+        +int valor
+        +boolean rojo
+        +NodoRB hIzquierdo
+        +NodoRB hDerecho
+        +NodoRB padre
+        +NodoRB(int valor) 
+    }
+
+    class ArbolRedBlack {
+        +NodoRB raiz
+        +NodoRB nil
+        +ArbolRedBlack()
+        +abuelo(NodoRB nodo) NodoRB
+        +tio(NodoRB nodo) NodoRB
+        +hermano(NodoRB nodo) NodoRB
+        +insertar(int valor) void
+        +insercionCaso1(NodoRB nodo) void
+        +insercionCaso2(NodoRB nodo) void
+        +insercionCaso3(NodoRB nodo) void
+        +insercionCaso4(NodoRB nodo) void
+        +insercionCaso5(NodoRB nodo) void
+        +rotarIzquierda(NodoRB nodo) void
+        +rotarDerecha(NodoRB nodo) void
+        +buscar(int valor) NodoRB
+        -buscarRec(NodoRB nodo, int valor) NodoRB
+        +eliminar(int valor) void
+        +eliminarCaso1(NodoRB nodo) void
+        +eliminarCaso2(NodoRB nodo) void
+        +eliminarCaso3(NodoRB nodo) void
+        +eliminarCaso4(NodoRB nodo) void
+        +eliminarCaso5(NodoRB nodo) void
+        +eliminarCaso6(NodoRB nodo) void
+        +inorden(NodoRB nodo) void
+        +preorden(NodoRB nodo) void
+        +posorden(NodoRB nodo) void
+        +imprimirArbol() void
+
+    }
+
+    class Principal {
+        ~Scanner entrada$
+        +main(String[] args) void$
+        +arbolAVL() void$
+        +arbolRB() void$
+        +arbolArit() void$
+        +validacion() int$
+    }
+
+    NodoAA --> "0..1" NodoAA : hIzquierdo
+    NodoAA --> "0..1" NodoAA : hDerecho
+    ArbolAritmetico *-- "0..1" NodoAA : raiz
+        
+    NodoArbolAVL --> "0..1" NodoArbolAVL : hizq
+    NodoArbolAVL --> "0..1" NodoArbolAVL : hder
+    ArbolAVL *-- "0..1" NodoArbolAVL : raiz
+
+    NodoRB --> "0..1" NodoRB : hIzquierdo
+    NodoRB --> "0..1" NodoRB : hDerecho
+    NodoRB --> "0..1" NodoRB : padre
+    ArbolRedBlack *-- "1" NodoRB : raiz
+    ArbolRedBlack *-- "1" NodoRB : nil
+
+    Principal ..> ArbolAVL : crea y usa
+    Principal ..> ArbolRedBlack : crea y usa
+    Principal ..> ArbolAritmetico : crea y usa
+    Principal ..> NodoArbolAVL : usa
