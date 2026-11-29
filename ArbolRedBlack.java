@@ -250,7 +250,7 @@ public class ArbolRedBlack {
             return;
         }
 
-        NodoRB auxiliar = nil;
+        NodoRB auxiliar = nodo;
         if (nodo.hIzquierdo != nil && nodo.hDerecho != nil) {
             auxiliar = nodo.hDerecho;
             while (auxiliar.hIzquierdo != nil) { //agarra el nodo hasta la izquierda del subarbol derecho
@@ -283,6 +283,11 @@ public class ArbolRedBlack {
             }
         }
 
+        if (raiz != nil) 
+        {
+          raiz.rojo = false;
+        }
+
         nil.padre = nil;
     }
 
@@ -302,6 +307,9 @@ public class ArbolRedBlack {
      */
     public void eliminarCaso2(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
+        if (hermano == nil) {
+            return;
+        }
         if (hermano.rojo) {
             nodo.padre.rojo = true;
             hermano.rojo = false;
@@ -320,6 +328,9 @@ public class ArbolRedBlack {
      */
     public void eliminarCaso3(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
+        if (hermano == nil) {
+            return;
+        }
         if (!nodo.padre.rojo && !hermano.rojo && !hermano.hIzquierdo.rojo && !hermano.hDerecho.rojo) {
             hermano.rojo = true;
             eliminarCaso1(nodo.padre);
@@ -334,6 +345,9 @@ public class ArbolRedBlack {
      */
     public void eliminarCaso4(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
+        if (hermano == nil) {
+            return;
+        }
         if (nodo.padre.rojo && !hermano.rojo && !hermano.hIzquierdo.rojo && !hermano.hDerecho.rojo) {
             hermano.rojo = true;
             nodo.padre.rojo = false;
@@ -348,6 +362,9 @@ public class ArbolRedBlack {
      */
     public void eliminarCaso5(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
+        if (hermano == nil) {
+            return;
+        }
         if (nodo == nodo.padre.hIzquierdo && !hermano.rojo && hermano.hIzquierdo.rojo && !hermano.hDerecho.rojo) {
             hermano.rojo = true;
             hermano.hIzquierdo.rojo = false;
@@ -366,6 +383,9 @@ public class ArbolRedBlack {
      */
     public void eliminarCaso6(NodoRB nodo) {
         NodoRB hermano = hermano(nodo);
+        if (hermano == nil) {
+            return;
+        }
         hermano.rojo = nodo.padre.rojo;
         nodo.padre.rojo = false;
         if (nodo == nodo.padre.hIzquierdo) {
